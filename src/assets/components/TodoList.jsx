@@ -7,7 +7,7 @@ const TodoList = () => {
     const handleSubmit = (e) =>{
         e.preventDefault();
         const todoObj = {
-            title: todos,
+            title: newTodo,
             complete: false
         }
         setTodos([...todos,todoObj]);
@@ -48,13 +48,13 @@ const TodoList = () => {
             {todoObj.complete?
                 <>
                 <li style = {{backgroundColor:'green'}}> {todoObj.title} </li>
-                <button onClick={()=>handleToggle(idx)}>Incomplete{idx}</button>
+                <button onClick={()=>handleToggle(idx)}>Incomplete{idx + 1}</button>
                 <button onClick={()=> handleRemove(todoObj.title)}>Remove</button>
                 </>
             :
                 <>
                 <li style = {{backgroundColor:'red'}}>{todoObj.title}</li>
-                <button onClick={()=> handleToggle(idx)}>complete{idx}</button>
+                <button onClick={()=> handleToggle(idx)}>complete{idx + 1}</button>
                 <button onClick={()=> handleRemove(todoObj.title)}>Remove</button>
                 </>
             }
